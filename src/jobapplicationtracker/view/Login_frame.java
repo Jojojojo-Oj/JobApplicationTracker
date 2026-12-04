@@ -5,7 +5,9 @@
 package jobapplicationtracker.view;
 
 import java.awt.Color;
+import java.awt.Insets;
 import java.awt.geom.RoundRectangle2D;
+import javax.swing.UIManager;
 import jobapplicationtracker.config.FontConfig;
 
 /**
@@ -68,12 +70,62 @@ public class Login_frame extends javax.swing.JFrame {
         jLabel2.setFont(
                 FontConfig.loadInter("Inter-Medium.ttf", 28f)
         );
-        
+
         jLabel3.setFont(
                 FontConfig.loadInter("Inter-Regular.ttf", 13f)
         );
+
+        jLabel4.setFont(
+                FontConfig.loadInter("Inter-Medium.ttf", 13f));
+
+        username_box.setBackground(new Color(19, 30, 45));
+        username_box.setForeground(new Color(220, 225, 235));
+
+        username_box.putClientProperty("FlatLaf.style",
+                "arc: 12;"
+                + "borderWidth: 1;"
+                + "borderColor: #303E50;"
+                + "focusedBorderColor: #5082BE;"
+                + "background: #131E2D;"
+                + "foreground: #DCE1EB;"
+                + "margin: 10,14,10,14");
+        username_box.putClientProperty("JTextField.placeholderText", "Enter your login");
+        username_box.setFont(FontConfig.loadInter("Inter-Regular.ttf", 14f));
         
         
+        jLabel5.setFont(
+                FontConfig.loadInter("Inter-Medium.ttf", 13f));
+        
+        password_box.setBackground(new Color(19, 30, 45));
+        password_box.setForeground(new Color(220, 225, 235));
+
+        password_box.putClientProperty("FlatLaf.style",
+                "arc: 12;"
+                + "borderWidth: 1;"
+                + "borderColor: #303E50;"
+                + "focusedBorderColor: #5082BE;"
+                + "background: #131E2D;"
+                + "foreground: #DCE1EB;"
+                + "margin: 10,14,10,14");
+        password_box.putClientProperty("JTextField.placeholderText", "Enter your Password");
+        password_box.setFont(FontConfig.loadInter("Inter-Regular.ttf", 14f));
+        
+        
+        login_btn.setFont(FontConfig.loadInter("Inter-Bold.ttf", 14f));
+        login_btn.putClientProperty("FlatLaf.style",
+                "arc: 14;");
+        
+        close_btn.putClientProperty("FlatLaf.style",
+                "arc: 14;");
+        
+        
+        
+        
+        
+        close_btn.setFont(FontConfig.loadInter("Inter-Bold.ttf", 14f));
+        
+        
+
     }
 
     /**
@@ -89,6 +141,12 @@ public class Login_frame extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        username_box = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        password_box = new javax.swing.JPasswordField();
+        close_btn = new javax.swing.JButton();
+        login_btn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -106,6 +164,26 @@ public class Login_frame extends javax.swing.JFrame {
         jLabel3.setForeground(new java.awt.Color(156, 170, 192));
         jLabel3.setText("Log in to keep your next move on track.");
 
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel4.setText("Login");
+
+        username_box.setBackground(new java.awt.Color(17, 28, 45));
+        username_box.setToolTipText("Enter your username");
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setText("Password");
+
+        close_btn.setBackground(new java.awt.Color(9, 12, 19));
+        close_btn.setForeground(new java.awt.Color(255, 255, 255));
+        close_btn.setText("Close");
+        close_btn.addActionListener(this::close_btnActionPerformed);
+
+        login_btn.setBackground(new java.awt.Color(37, 99, 235));
+        login_btn.setForeground(new java.awt.Color(255, 255, 255));
+        login_btn.setText("Login");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -113,10 +191,17 @@ public class Login_frame extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(31, 31, 31)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel3)
-                    .addComponent(jLabel2)
-                    .addComponent(jLabel1))
-                .addContainerGap(53, Short.MAX_VALUE))
+                    .addComponent(close_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 336, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jLabel5)
+                        .addComponent(jLabel4)
+                        .addComponent(jLabel3)
+                        .addComponent(jLabel2)
+                        .addComponent(jLabel1)
+                        .addComponent(username_box)
+                        .addComponent(password_box)
+                        .addComponent(login_btn, javax.swing.GroupLayout.DEFAULT_SIZE, 336, Short.MAX_VALUE)))
+                .addContainerGap(33, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -127,7 +212,19 @@ public class Login_frame extends javax.swing.JFrame {
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel3)
-                .addContainerGap(367, Short.MAX_VALUE))
+                .addGap(49, 49, 49)
+                .addComponent(jLabel4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(username_box, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(password_box, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 21, Short.MAX_VALUE)
+                .addComponent(login_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(close_btn, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(23, 23, 23))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -144,36 +241,24 @@ public class Login_frame extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void close_btnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_close_btnActionPerformed
+        System.exit(0);        // TODO add your handling code here:
+    }//GEN-LAST:event_close_btnActionPerformed
+
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Login_frame().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton close_btn;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JButton login_btn;
+    private javax.swing.JPasswordField password_box;
+    private javax.swing.JTextField username_box;
     // End of variables declaration//GEN-END:variables
 }
