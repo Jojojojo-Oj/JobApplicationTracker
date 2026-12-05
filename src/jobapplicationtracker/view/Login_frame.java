@@ -26,9 +26,7 @@ public class Login_frame extends javax.swing.JFrame {
      */
     public Login_frame() {
         setUndecorated(true);
-        System.out.println(
-                FontConfig.loadInter("Inter-Regular.ttf", 14f).getFontName()
-        );
+        
         // Make JFrame background transparent
         setBackground(new Color(9, 12, 19, 100));
 
@@ -183,6 +181,7 @@ public class Login_frame extends javax.swing.JFrame {
         login_btn.setBackground(new java.awt.Color(37, 99, 235));
         login_btn.setForeground(new java.awt.Color(255, 255, 255));
         login_btn.setText("Login");
+        login_btn.addActionListener(this::login_btnActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -244,6 +243,12 @@ public class Login_frame extends javax.swing.JFrame {
     private void close_btnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_close_btnActionPerformed
         System.exit(0);        // TODO add your handling code here:
     }//GEN-LAST:event_close_btnActionPerformed
+
+    private void login_btnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_login_btnActionPerformed
+        new Dashboard_frame().setVisible(true);
+        this.dispose();
+        // TODO add your handling code here:
+    }//GEN-LAST:event_login_btnActionPerformed
 
     /**
      * @param args the command line arguments
