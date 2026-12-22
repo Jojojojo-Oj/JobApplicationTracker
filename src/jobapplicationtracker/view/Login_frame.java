@@ -5,9 +5,11 @@
 package jobapplicationtracker.view;
 
 import java.awt.Color;
-import java.awt.Insets;
 import java.awt.geom.RoundRectangle2D;
-import javax.swing.UIManager;
+import javax.swing.JComponent;
+import javax.swing.JOptionPane;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import jobapplicationtracker.config.FontConfig;
 
 /**
@@ -15,6 +17,9 @@ import jobapplicationtracker.config.FontConfig;
  * @author Acer Nitro
  */
 public class Login_frame extends javax.swing.JFrame {
+
+    private static final String VALID_USER = "user";
+    private static final String VALID_PASS = "password";
 
     private int mouseX;
     private int mouseY;
@@ -24,7 +29,7 @@ public class Login_frame extends javax.swing.JFrame {
     /**
      * Creates new form Login_frame
      */
-    public Login_frame() {
+     public Login_frame() {
         setUndecorated(true);
         
         // Make JFrame background transparent
@@ -116,14 +121,40 @@ public class Login_frame extends javax.swing.JFrame {
         close_btn.putClientProperty("FlatLaf.style",
                 "arc: 14;");
         
-        
-        
-        
-        
         close_btn.setFont(FontConfig.loadInter("Inter-Bold.ttf", 14f));
-        
-        
 
+        setupValidation();
+    }
+
+    // =====================================================================
+    // Validation helpers
+    // =====================================================================
+    private void setupValidation() {
+        // Enter key = Login button
+        getRootPane().setDefaultButton(login_btn);
+
+        // Remove the red outline as soon as the user starts typing again
+        DocumentListener clear = new DocumentListener() {
+            @Override public void insertUpdate(DocumentEvent e)  { clearErrors(); }
+            @Override public void removeUpdate(DocumentEvent e)  { clearErrors(); }
+            @Override public void changedUpdate(DocumentEvent e) { clearErrors(); }
+        };
+        username_box.getDocument().addDocumentListener(clear);
+        password_box.getDocument().addDocumentListener(clear);
+    }
+
+    private void markError(JComponent c) {
+        c.putClientProperty("JComponent.outline", "error");   // FlatLaf red outline
+    }
+
+    private void clearErrors() {
+        username_box.putClientProperty("JComponent.outline", null);
+        password_box.putClientProperty("JComponent.outline", null);
+    }
+
+    private void showMessage(String message) {
+        javax.swing.JOptionPane.showMessageDialog(this, message,
+                "Login failed", JOptionPane.WARNING_MESSAGE);
     }
 
     /**
@@ -245,8 +276,36 @@ public class Login_frame extends javax.swing.JFrame {
     }//GEN-LAST:event_close_btnActionPerformed
 
     private void login_btnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_login_btnActionPerformed
+        String user = username_box.getText().trim();
+        String pass = new String(password_box.getPassword());
+
+        clearErrors();
+
+        // 1) Empty fields
+        if (user.isEmpty() || pass.isEmpty()) {
+            if (user.isEmpty()) {
+                markError(username_box);
+            }
+            if (pass.isEmpty()) {
+                markError(password_box);
+            }
+            showMessage("Please enter your login and password.");
+            return;
+        }
+
+        // 2) Wrong credentials
+        if (!VALID_USER.equals(user) || !VALID_PASS.equals(pass)) {
+            password_box.setText("");        // clear first (this also clears the outline)...
+            markError(username_box);         // ...then mark both fields red
+            markError(password_box);
+            showMessage("Incorrect login or password.");
+            password_box.requestFocusInWindow();
+            return;
+        }
+
+        // 3) Success
         new Dashboard_frame().setVisible(true);
-        this.dispose();
+        dispose();
         // TODO add your handling code here:
     }//GEN-LAST:event_login_btnActionPerformed
 
