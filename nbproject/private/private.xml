@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/view/applications_panel.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/view/companies_panel.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/view/CompanyUrlPanel.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/view/CompanyDialog.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/view/AddApplicationDialog.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/config/FontConfig.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/config/DBConnection.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/model/Company.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/model/Application.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/dao/CompanyDAO.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/dao/ApplicationDAO.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/view/dashboard_panel.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/view/Dashboard_frame.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/view/StatusPillRenderer.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/view/PipelineColumn.java</file>
+            <file>file:/C:/Users/Acer%20Nitro/Documents/NetBeansProjects/JobApplicationTracker/src/jobapplicationtracker/view/Login_frame.java</file>
+        </group>
+    </open-files>
+</project-private>
